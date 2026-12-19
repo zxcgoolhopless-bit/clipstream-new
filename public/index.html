@@ -1,55 +1,29 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <title>Clipstream — короткие видео</title>
-  <link rel="stylesheet" href="/style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#09090d">
+  <title>Clipstream — короткие видео</title><link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#"><span class="brand-mark">▶</span> clipstream</a>
-    <div class="top-actions">
-      <button class="ghost" id="openUpload">＋ Загрузить</button>
-      <div class="avatar" title="Профиль">C</div>
-    </div>
+    <div class="top-actions"><span id="currentUser" class="user-label">Гость</span><button class="ghost" id="authButton">Войти</button><button class="ghost" id="openUpload">＋ Загрузить</button><div class="avatar">C</div></div>
   </header>
-  <aside class="sidebar">
-    <a class="nav active" href="#"><span>⌂</span> Для вас</a>
-    <a class="nav" href="#new"><span>◷</span> Новое</a>
-    <a class="nav" href="#upload"><span>＋</span> Загрузить видео</a>
-    <div class="side-note">Твоя лента коротких видео.<br>Смотри и делись моментами.</div>
-  </aside>
+  <aside class="sidebar"><a class="nav active" href="#"><span>⌂</span> Для вас</a><a class="nav" href="#new"><span>◷</span> Новое</a><a class="nav" href="#upload"><span>＋</span> Загрузить видео</a><div class="side-note">Твоя лента коротких видео.<br>Смотри и делись моментами.</div></aside>
   <main>
-    <section class="feed-head">
-      <div><p class="eyebrow">СООБЩЕСТВО ВИДЕО</p><h1>Лента <span>для тебя</span></h1></div>
-      <span class="live-dot">● В сети</span>
-    </section>
+    <section class="feed-head"><div><p class="eyebrow">СООБЩЕСТВО ВИДЕО</p><h1>Лента <span>для тебя</span></h1></div><span class="live-dot">● В сети</span></section>
     <section class="creator-feature">
-      <div class="creator-heading">
-        <div><p class="eyebrow">ГОСТЬ CLIPSTREAM</p><h2>Юлия Гаврилина</h2><p class="creator-sub">@gavrilinaa · официальный контент TikTok</p></div>
-        <a class="creator-link" href="https://www.tiktok.com/@gavrilinaa" target="_blank" rel="noopener noreferrer">Открыть TikTok ↗</a>
-      </div>
-      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@gavrilinaa" data-unique-id="gavrilinaa" data-embed-type="creator" style="max-width:720px;min-width:288px;margin:0 auto;">
-        <section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@gavrilinaa">@gavrilinaa</a></section>
-      </blockquote>
+      <div class="creator-heading"><div><p class="eyebrow">ПРОФИЛЬ TIKTOK</p><h2>Юлия Гаврилина</h2><p class="creator-sub">@gavrilinaa · контент встроен с TikTok</p></div><a class="creator-link" href="https://www.tiktok.com/@gavrilinaa" target="_blank" rel="noopener noreferrer">Открыть TikTok ↗</a></div>
+      <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@gavrilinaa" data-unique-id="gavrilinaa" data-embed-type="creator" style="max-width:720px;min-width:288px;margin:0 auto;"><section><a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@gavrilinaa">@gavrilinaa</a></section></blockquote>
       <script async src="https://www.tiktok.com/embed.js"></script>
     </section>
     <div id="feed" class="feed"><div class="loading">Загружаем видео…</div></div>
   </main>
-  <dialog id="uploadDialog">
-    <form id="uploadForm" enctype="multipart/form-data">
-      <div class="dialog-head"><div><p class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</p><h2>Загрузи видео</h2></div><button type="button" class="close" id="closeUpload">×</button></div>
-      <label>Видео-файл <input type="file" name="video" accept="video/*" required></label>
-      <label>Название <input name="title" maxlength="90" placeholder="Например, мой лучший момент"></label>
-      <label>Автор <input name="author" maxlength="32" placeholder="Твоё имя или ник"></label>
-      <label>Описание <textarea name="description" maxlength="500" rows="3" placeholder="Расскажи о видео…"></textarea></label>
-      <p class="hint">Поддерживаются видеофайлы до 150 МБ.</p>
-      <button class="primary" type="submit">Опубликовать видео</button>
-      <p id="uploadStatus" class="status"></p>
-    </form>
-  </dialog>
+  <dialog id="authDialog"><form id="authForm"><div class="dialog-head"><div><p class="eyebrow">CLIPSTREAM ID</p><h2 id="authTitle">Войти</h2></div><button type="button" class="close" id="closeAuth">×</button></div><label>Никнейм<input name="username" minlength="3" maxlength="20" autocomplete="username" required></label><label>Пароль<input name="password" type="password" minlength="10" maxlength="200" autocomplete="current-password" required></label><button class="primary" type="submit" id="authSubmit">Войти</button><button class="switch-auth" type="button" id="switchAuth">Нет аккаунта? Зарегистрироваться</button><p class="hint">Для регистрации нужен пароль от 10 символов. Не используй пароль от других сайтов.</p><p id="authStatus" class="status"></p></form></dialog>
+  <dialog id="uploadDialog"><form id="uploadForm" enctype="multipart/form-data"><div class="dialog-head"><div><p class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</p><h2>Опубликовать видео</h2></div><button type="button" class="close" id="closeUpload">×</button></div>
+    <label>Ссылка на TikTok или YouTube<input name="videoUrl" type="url" placeholder="https://www.tiktok.com/@.../video/..." /></label><p class="hint">Или загрузи собственный видеофайл (до 150 МБ).</p><label>Видео-файл<input type="file" name="video" accept="video/*"></label>
+    <label>Название<input name="title" maxlength="90" placeholder="Название видео"></label><label>Описание<textarea name="description" maxlength="500" rows="3" placeholder="Расскажи о видео…"></textarea></label>
+    <button class="primary" type="submit">Опубликовать</button><p id="uploadStatus" class="status"></p>
+  </form></dialog>
   <script src="/app.js"></script>
-</body>
-</html>
+</body></html>
