@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090d">
+  <title>Clipstream — короткие видео</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span> clipstream</a>
+    <div class="top-actions">
+      <button class="ghost" id="openUpload">＋ Загрузить</button>
+      <div class="avatar" title="Профиль">C</div>
+    </div>
+  </header>
+  <aside class="sidebar">
+    <a class="nav active" href="#"><span>⌂</span> Для вас</a>
+    <a class="nav" href="#new"><span>◷</span> Новое</a>
+    <a class="nav" href="#upload"><span>＋</span> Загрузить видео</a>
+    <div class="side-note">Твоя лента коротких видео.<br>Смотри и делись моментами.</div>
+  </aside>
+  <main>
+    <section class="feed-head">
+      <div><p class="eyebrow">СООБЩЕСТВО ВИДЕО</p><h1>Лента <span>для тебя</span></h1></div>
+      <span class="live-dot">● В сети</span>
+    </section>
+    <div id="feed" class="feed"><div class="loading">Загружаем видео…</div></div>
+  </main>
+  <dialog id="uploadDialog">
+    <form id="uploadForm" enctype="multipart/form-data">
+      <div class="dialog-head"><div><p class="eyebrow">НОВАЯ ПУБЛИКАЦИЯ</p><h2>Загрузи видео</h2></div><button type="button" class="close" id="closeUpload">×</button></div>
+      <label>Видео-файл <input type="file" name="video" accept="video/*" required></label>
+      <label>Название <input name="title" maxlength="90" placeholder="Например, мой лучший момент"></label>
+      <label>Автор <input name="author" maxlength="32" placeholder="Твоё имя или ник"></label>
+      <label>Описание <textarea name="description" maxlength="500" rows="3" placeholder="Расскажи о видео…"></textarea></label>
+      <p class="hint">Поддерживаются видеофайлы до 150 МБ.</p>
+      <button class="primary" type="submit">Опубликовать видео</button>
+      <p id="uploadStatus" class="status"></p>
+    </form>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
